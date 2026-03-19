@@ -1,0 +1,36 @@
+<div class="card main-card overflow-hidden shadow-sm">
+    <div class="card-header bg-gradient bg-primary text-white py-3 border-0">
+        <h6 class="m-0 fw-bold"><i class="bi bi-fingerprint"></i> Authentication Identity</h6>
+    </div>
+    <div class="card-body p-4" th:switch="${@auth.authenticated}">
+        <div th:case="true" class="animate__animated animate__slideInRight">
+            <div class="text-center mb-4">
+                <div class="bg-light rounded-circle d-inline-block p-3 mb-2">
+                    <i class="bi bi-person-check-fill text-primary fs-1"></i>
+                </div>
+                <h5 class="fw-bold mb-0" th:text="${@auth.username}"></h5>
+                <small class="text-muted">Identity Verified</small>
+            </div>
+            <div class="mb-3">
+                <label class="small text-uppercase fw-bold text-secondary">Quyền hạn (Roles)</label>
+                <div class="d-flex flex-wrap gap-2 mt-1">
+                    <span th:each="role : ${@auth.roles}" class="badge bg-soft-primary text-primary border border-primary px-3 py-2" th:text="${role}"></span>
+                </div>
+            </div>
+            <div th:if="${@auth.hasAnyRole('ADMIN')}" class="p-3 rounded-3 bg-warning-subtle border border-warning text-warning-emphasis small shadow-sm">
+                <i class="bi bi-shield-shaded me-2"></i> <strong>Admin Privilege:</strong> Truy cập toàn quyền hệ thống [cite: 164-165].
+            </div>
+        </div>
+
+        <div th:case="false" class="text-center py-4 animate__animated animate__pulse animate__infinite">
+            <i class="bi bi-incognito fs-1 text-secondary mb-3"></i>
+            <p class="fw-bold text-secondary">Guest Mode</p>
+            <p class="small text-muted px-3">Vui lòng đăng nhập để truy cập các tài nguyên tại /poly/**[cite: 130].</p>
+            <a href="/login/form" class="btn btn-dark w-100 rounded-pill mt-2">Sign In Now</a>
+        </div>
+    </div>
+</div>
+
+<style>
+    .bg-soft-primary { background-color: rgba(13, 110, 253, 0.1); }
+</style>
